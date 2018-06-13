@@ -132,3 +132,60 @@ public class Vd2 {
 }
 
 ```
+```java
+package thucHanh;
+
+import java.util.Calendar;
+
+public class Vd1 {
+
+	enum Phai{NAM,NU};  //enumeration (liet ke) cac hang so duoc dat ten
+	enum TrinhDo{PHOTHONG(1),CAODANG(2),DAIHOC(3),CAOHOC(4),TIENSI(5);
+			private int giaTri;
+			private TrinhDo(int gt) {
+				giaTri=gt;
+			}
+			public int getGiaTri() {
+				return giaTri;
+			}
+		};
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String phai1;
+		phai1 = "nam";
+		phai1 = "nu";
+		int phai2;
+		phai2=1;
+		phai2=2;
+		boolean phai3;
+		phai3=true;
+		phai3=false;
+		
+		Phai p = Phai.NAM;
+		//int TrinhDo;
+		//1: pt
+		//2: cd
+		//3: dh
+		//4: ch
+		//5: ts
+		TrinhDo td = TrinhDo.DAIHOC;
+		
+		Calendar lich = Calendar.getInstance();
+		int thang = lich.get(Calendar.MONTH);
+		System.out.println("thang = "+thang);
+		int nct = lich.get(Calendar.DAY_OF_WEEK);
+		System.out.println("ngay cua tuan = "+nct);
+		lich.set(2018, 5, 15);
+		nct = lich.get(Calendar.DAY_OF_WEEK);
+		System.out.println("ngay cua tuan = "+nct);
+		
+		for(TrinhDo t:TrinhDo.values())
+			System.out.println(t);
+	
+		for(TrinhDo t:TrinhDo.values()) {
+			System.out.println(t.name() + " - " + t.getGiaTri());
+		}
+	}
+
+}
+```
